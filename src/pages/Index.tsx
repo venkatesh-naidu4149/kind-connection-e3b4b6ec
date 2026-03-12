@@ -2,8 +2,11 @@ import HeroSection from "@/components/HeroSection";
 import WasteCategories from "@/components/WasteCategories";
 import CollectionServices from "@/components/CollectionServices";
 import { Recycle } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 
 const Index = () => {
+  const { user } = useAuth();
   return (
     <div className="min-h-screen bg-background">
       {/* Navbar */}
