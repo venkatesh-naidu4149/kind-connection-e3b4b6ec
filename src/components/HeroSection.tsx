@@ -1,4 +1,5 @@
 import { Recycle, Leaf, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const HeroSection = () => {
   return (
@@ -28,12 +29,12 @@ const HeroSection = () => {
         </p>
 
         <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-          <button className="inline-flex items-center gap-2 rounded-lg bg-primary-foreground px-6 py-3 font-semibold text-primary transition-transform hover:scale-105">
+          <Link to="/auth" className="inline-flex items-center gap-2 rounded-lg bg-primary-foreground px-6 py-3 font-semibold text-primary transition-transform hover:scale-105">
             Get Started <ArrowRight size={18} />
-          </button>
-          <button className="inline-flex items-center gap-2 rounded-lg border border-primary-foreground/30 px-6 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10">
+          </Link>
+          <a href="#categories" className="inline-flex items-center gap-2 rounded-lg border border-primary-foreground/30 px-6 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10">
             <Recycle size={18} /> Learn More
-          </button>
+          </a>
         </div>
 
         {/* Stats */}

@@ -2,8 +2,11 @@ import HeroSection from "@/components/HeroSection";
 import WasteCategories from "@/components/WasteCategories";
 import CollectionServices from "@/components/CollectionServices";
 import { Recycle } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 
 const Index = () => {
+  const { user } = useAuth();
   return (
     <div className="min-h-screen bg-background">
       {/* Navbar */}
@@ -13,9 +16,14 @@ const Index = () => {
             <Recycle size={24} />
             <span className="text-lg">EcoDispose</span>
           </div>
-          <div className="hidden gap-6 text-sm font-medium text-muted-foreground md:flex">
-            <a href="#categories" className="transition-colors hover:text-foreground">Categories</a>
-            <a href="#services" className="transition-colors hover:text-foreground">Services</a>
+          <div className="hidden gap-4 text-sm font-medium md:flex">
+            <a href="#categories" className="text-muted-foreground transition-colors hover:text-foreground">Categories</a>
+            <a href="#services" className="text-muted-foreground transition-colors hover:text-foreground">Services</a>
+            {user ? (
+              <Link to="/dashboard" className="text-primary font-semibold hover:underline">Dashboard</Link>
+            ) : (
+              <Link to="/auth" className="text-primary font-semibold hover:underline">Sign In</Link>
+            )}
           </div>
         </div>
       </nav>
