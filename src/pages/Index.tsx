@@ -1,12 +1,39 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import HeroSection from "@/components/HeroSection";
+import WasteCategories from "@/components/WasteCategories";
+import CollectionServices from "@/components/CollectionServices";
+import { Recycle } from "lucide-react";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <div className="min-h-screen bg-background">
+      {/* Navbar */}
+      <nav className="sticky top-0 z-50 border-b border-border bg-card/80 backdrop-blur-md">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
+          <div className="flex items-center gap-2 font-bold text-primary">
+            <Recycle size={24} />
+            <span className="text-lg">EcoDispose</span>
+          </div>
+          <div className="hidden gap-6 text-sm font-medium text-muted-foreground md:flex">
+            <a href="#categories" className="transition-colors hover:text-foreground">Categories</a>
+            <a href="#services" className="transition-colors hover:text-foreground">Services</a>
+          </div>
+        </div>
+      </nav>
+
+      <HeroSection />
+      <div id="categories">
+        <WasteCategories />
       </div>
+      <div id="services">
+        <CollectionServices />
+      </div>
+
+      {/* Footer */}
+      <footer className="border-t border-border bg-card px-6 py-8">
+        <div className="mx-auto max-w-5xl text-center text-sm text-muted-foreground">
+          © 2026 EcoDispose — Smart Disposal Management System
+        </div>
+      </footer>
     </div>
   );
 };

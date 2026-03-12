@@ -39,6 +39,11 @@ export default {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
         },
+        eco: {
+          leaf: "hsl(var(--eco-leaf))",
+          earth: "hsl(var(--eco-earth))",
+          sky: "hsl(var(--eco-sky))",
+        },
         popover: {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",
