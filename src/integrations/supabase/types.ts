@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      collector_categories: {
+        Row: {
+          category_id: string
+          collector_id: string
+          created_at: string
+          id: string
+        }
+        Insert: {
+          category_id: string
+          collector_id: string
+          created_at?: string
+          id?: string
+        }
+        Update: {
+          category_id?: string
+          collector_id?: string
+          created_at?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "collector_categories_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "waste_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "collector_categories_collector_id_fkey"
+            columns: ["collector_id"]
+            isOneToOne: false
+            referencedRelation: "collectors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       collectors: {
         Row: {
           area: string | null
@@ -130,6 +166,7 @@ export type Database = {
           day_of_week: number
           end_time: string
           id: string
+          pickup_capacity_kg: number
           start_time: string
         }
         Insert: {
@@ -139,6 +176,7 @@ export type Database = {
           day_of_week: number
           end_time: string
           id?: string
+          pickup_capacity_kg?: number
           start_time: string
         }
         Update: {
@@ -148,6 +186,7 @@ export type Database = {
           day_of_week?: number
           end_time?: string
           id?: string
+          pickup_capacity_kg?: number
           start_time?: string
         }
         Relationships: [
