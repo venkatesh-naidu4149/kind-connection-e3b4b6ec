@@ -1,4 +1,5 @@
 import { Truck, CalendarClock, MapPin, PhoneCall } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const services = [
   {
@@ -27,7 +28,11 @@ const services = [
   },
 ];
 
-const CollectionServices = () => {
+interface CollectionServicesProps {
+  onRequestPickup?: () => void;
+}
+
+const CollectionServices = ({ onRequestPickup }: CollectionServicesProps) => {
   return (
     <section className="bg-secondary px-6 py-16 md:py-24">
       <div className="mx-auto max-w-5xl">
