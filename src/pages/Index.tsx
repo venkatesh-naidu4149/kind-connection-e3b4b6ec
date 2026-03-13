@@ -36,8 +36,13 @@ const Index = () => {
         <WasteCategories />
       </div>
       <div id="services">
-        <CollectionServices />
+        <CollectionServices onRequestPickup={() => setShowSchedules(!showSchedules)} />
       </div>
+      {showSchedules && (
+        <div id="schedules">
+          <PickupSchedules />
+        </div>
+      )}
 
       {/* Footer */}
       <footer className="border-t border-border bg-card px-6 py-8">
