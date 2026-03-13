@@ -102,16 +102,28 @@ const WasteSelectionPanel = ({
   };
 
   const handleSubmit = () => {
-    const items = Object.entries(selections).filter(([, qty]) => qty > 0);
-    if (items.length === 0) {
+    const entries = Object.entries(selections).filter(([, qty]) => qty > 0);
+    if (entries.length === 0) {
       toast.error("Please select at least one waste type and enter a quantity.");
       return;
     }
-    toast.success(`🚛 Pickup request for ${totalQuantity} kg submitted!`, {
-      description: `${items.length} waste type(s) selected for ${scheduleName}.`,
+
+    const items = entries.map(([catId, qty]) => ({
+      categoryId: catId,
+      categoryName: allCategories?.find((c) => c.id === catId)?.name ?? "Unknown",
+      quantity: qty,
+    }));
+
+    navigate("/confirm-pickup", {
+      state: {
+        items,
+        collectorId,
+        collectorName,
+        pickupDay,
+        pickupTime,
+        scheduleId,
+      },
     });
-    setSelections({});
-    onClose();
   };
 
   return (
