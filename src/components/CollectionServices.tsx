@@ -69,6 +69,13 @@ const CollectionServices = ({ onRequestPickup }: CollectionServicesProps) => {
             );
           })}
         </div>
+        {onRequestPickup && (
+          <div className="mt-10 text-center">
+            <Button size="lg" onClick={onRequestPickup}>
+              <Truck size={18} /> Request Waste Pickup
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );
