@@ -161,8 +161,12 @@ const PickupSchedules = () => {
         {selectedSchedule && selectedCollector && (
           <WasteSelectionPanel
             collectorId={selectedCollector.id}
+            collectorName={selectedCollector.name ?? "Unknown"}
+            pickupDay={DAYS[selectedSchedule.day_of_week] ?? "Unknown"}
+            pickupTime={`${formatTime(selectedSchedule.start_time)} – ${formatTime(selectedSchedule.end_time)}`}
             pickupCapacityKg={Number(selectedSchedule.pickup_capacity_kg) || 100}
             scheduleName={`${selectedCollector.name} — ${DAYS[selectedSchedule.day_of_week]}`}
+            scheduleId={selectedSchedule.id}
             onClose={() => setSelectedScheduleId(null)}
           />
         )}
