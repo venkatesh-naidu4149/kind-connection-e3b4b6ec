@@ -18,8 +18,12 @@ const ICON_MAP: Record<string, React.ElementType> = {
 
 interface WasteSelectionPanelProps {
   collectorId: string;
+  collectorName: string;
+  pickupDay: string;
+  pickupTime: string;
   pickupCapacityKg: number;
   scheduleName: string;
+  scheduleId: string;
   onClose: () => void;
 }
 
