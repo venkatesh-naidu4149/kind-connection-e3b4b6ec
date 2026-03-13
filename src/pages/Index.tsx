@@ -1,6 +1,8 @@
+import { useState } from "react";
 import HeroSection from "@/components/HeroSection";
 import WasteCategories from "@/components/WasteCategories";
 import CollectionServices from "@/components/CollectionServices";
+import PickupSchedules from "@/components/PickupSchedules";
 import { Recycle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
