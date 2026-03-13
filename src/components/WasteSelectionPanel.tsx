@@ -44,7 +44,6 @@ const WasteSelectionPanel = ({
 }: WasteSelectionPanelProps) => {
   const navigate = useNavigate();
   const [selections, setSelections] = useState<Record<string, number>>({});
-  const [selections, setSelections] = useState<Record<string, number>>({});
 
   // Fetch all waste categories
   const { data: allCategories } = useQuery({
