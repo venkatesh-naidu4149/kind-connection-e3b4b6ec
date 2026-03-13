@@ -9,6 +9,7 @@ import { useAuth } from "@/contexts/AuthContext";
 
 const Index = () => {
   const { user } = useAuth();
+  const [showSchedules, setShowSchedules] = useState(false);
   return (
     <div className="min-h-screen bg-background">
       {/* Navbar */}
