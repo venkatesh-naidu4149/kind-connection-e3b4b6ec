@@ -1,11 +1,11 @@
 import { useState, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Recycle, Leaf, Cpu, Wine, CircleDot, Package, X } from "lucide-react";
-import { z } from "zod";
 import { toast } from "sonner";
 
 const ICON_MAP: Record<string, React.ElementType> = {
@@ -18,8 +18,12 @@ const ICON_MAP: Record<string, React.ElementType> = {
 
 interface WasteSelectionPanelProps {
   collectorId: string;
+  collectorName: string;
+  pickupDay: string;
+  pickupTime: string;
   pickupCapacityKg: number;
   scheduleName: string;
+  scheduleId: string;
   onClose: () => void;
 }
 
@@ -30,10 +34,15 @@ interface WasteSelection {
 
 const WasteSelectionPanel = ({
   collectorId,
+  collectorName,
+  pickupDay,
+  pickupTime,
   pickupCapacityKg,
   scheduleName,
+  scheduleId,
   onClose,
 }: WasteSelectionPanelProps) => {
+  const navigate = useNavigate();
   const [selections, setSelections] = useState<Record<string, number>>({});
 
   // Fetch all waste categories
@@ -92,16 +101,28 @@ const WasteSelectionPanel = ({
   };
 
   const handleSubmit = () => {
-    const items = Object.entries(selections).filter(([, qty]) => qty > 0);
-    if (items.length === 0) {
+    const entries = Object.entries(selections).filter(([, qty]) => qty > 0);
+    if (entries.length === 0) {
       toast.error("Please select at least one waste type and enter a quantity.");
       return;
     }
-    toast.success(`🚛 Pickup request for ${totalQuantity} kg submitted!`, {
-      description: `${items.length} waste type(s) selected for ${scheduleName}.`,
+
+    const items = entries.map(([catId, qty]) => ({
+      categoryId: catId,
+      categoryName: allCategories?.find((c) => c.id === catId)?.name ?? "Unknown",
+      quantity: qty,
+    }));
+
+    navigate("/confirm-pickup", {
+      state: {
+        items,
+        collectorId,
+        collectorName,
+        pickupDay,
+        pickupTime,
+        scheduleId,
+      },
     });
-    setSelections({});
-    onClose();
   };
 
   return (
