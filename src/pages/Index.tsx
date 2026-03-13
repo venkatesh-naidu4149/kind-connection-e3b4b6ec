@@ -1,12 +1,15 @@
+import { useState } from "react";
 import HeroSection from "@/components/HeroSection";
 import WasteCategories from "@/components/WasteCategories";
 import CollectionServices from "@/components/CollectionServices";
+import PickupSchedules from "@/components/PickupSchedules";
 import { Recycle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 
 const Index = () => {
   const { user } = useAuth();
+  const [showSchedules, setShowSchedules] = useState(false);
   return (
     <div className="min-h-screen bg-background">
       {/* Navbar */}
@@ -33,8 +36,13 @@ const Index = () => {
         <WasteCategories />
       </div>
       <div id="services">
-        <CollectionServices />
+        <CollectionServices onRequestPickup={() => setShowSchedules(!showSchedules)} />
       </div>
+      {showSchedules && (
+        <div id="schedules">
+          <PickupSchedules />
+        </div>
+      )}
 
       {/* Footer */}
       <footer className="border-t border-border bg-card px-6 py-8">
