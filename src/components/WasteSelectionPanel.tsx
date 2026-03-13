@@ -34,10 +34,16 @@ interface WasteSelection {
 
 const WasteSelectionPanel = ({
   collectorId,
+  collectorName,
+  pickupDay,
+  pickupTime,
   pickupCapacityKg,
   scheduleName,
+  scheduleId,
   onClose,
 }: WasteSelectionPanelProps) => {
+  const navigate = useNavigate();
+  const [selections, setSelections] = useState<Record<string, number>>({});
   const [selections, setSelections] = useState<Record<string, number>>({});
 
   // Fetch all waste categories
